@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>GsStatsEmitter</AssemblyName>
+    <RootNamespace>GsStatsEmitter</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RoR2Managed>/home/cproudlock/.steam/steam/steamapps/common/Risk of Rain 2/Risk of Rain 2_Data/Managed</RoR2Managed>
+    <BepInExCore>/home/cproudlock/.config/r2modmanPlus-local/RiskOfRain2/profiles/Default/BepInEx/core</BepInExCore>
+    <MMHookDir>/home/cproudlock/.config/r2modmanPlus-local/RiskOfRain2/profiles/Default/BepInEx/plugins/MMHOOK</MMHookDir>
+    <DeployDir>/home/cproudlock/.config/r2modmanPlus-local/RiskOfRain2/profiles/Default/BepInEx/plugins/cproudlock-GsStatsEmitter</DeployDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="RoR2">
+      <HintPath>$(RoR2Managed)/RoR2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(RoR2Managed)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(RoR2Managed)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCore)/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MMHOOK_RoR2">
+      <HintPath>$(MMHookDir)/MMHOOK_RoR2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="com.unity.multiplayer-hlapi.Runtime">
+      <HintPath>$(RoR2Managed)/com.unity.multiplayer-hlapi.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HGCSharpUtils">
+      <HintPath>$(RoR2Managed)/HGCSharpUtils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="DeployToProfile" AfterTargets="Build">
+    <MakeDir Directories="$(DeployDir)" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(DeployDir)" />
+    <Copy SourceFiles="manifest.json" DestinationFolder="$(DeployDir)" Condition="Exists('manifest.json')" />
+    <Copy SourceFiles="icon.png" DestinationFolder="$(DeployDir)" Condition="Exists('icon.png')" />
+    <Message Text="Deployed GsStatsEmitter to $(DeployDir)" Importance="high" />
+  </Target>
+</Project>

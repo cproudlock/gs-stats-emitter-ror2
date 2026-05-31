@@ -1,0 +1,9 @@
+{
+  "name": "GsStatsEmitter",
+  "version_number": "0.8.0",
+  "website_url": "https://gs.proudtech.net",
+  "description": "Posts run summaries (stages, items, stats, bosses, mods, equipment) to a self-hosted gs dashboard on every run end. Heartbeats while playing.",
+  "dependencies": [
+    "bbepis-BepInExPack-5.4.2103"
+  ]
+}
