@@ -1,6 +1,6 @@
 # GsStatsEmitter
 
-A small BepInEx mod that POSTs Risk of Rain 2 run summaries to a self-hosted [gs](https://gs.proudtech.net) dashboard. Only the lobby host emits, so installing on a non-host has no effect.
+A small BepInEx mod that POSTs Risk of Rain 2 run summaries to a self-hosted [gs](https://gs.proudtech.net) dashboard. Only the lobby host emits, so installing on a non-host has no effect. Source: <https://github.com/cproudlock/gs-stats-emitter-ror2>.
 
 ## What it captures
 
@@ -23,13 +23,17 @@ Install via [r2modman](https://thunderstore.io/package/ebkr/r2modman/), or drop 
 
 After first launch the mod generates `BepInEx/config/net.cproudlock.gsstatsemitter.cfg`. Edit the two values:
 
-```
+```ini
 [Ingest]
-Url = https://your-dashboard.example.com/api/ingest
-Token = <bearer token from the dashboard owner>
+Url = https://gs.proudtech.net/api/ingest
+Token = gsk_xxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-Without a valid token the dashboard returns 401 and nothing is recorded. The host running the dashboard issues you the token.
+Without a valid token the dashboard returns 401 and nothing is recorded.
+
+## Getting an ingest token
+
+The dashboard owner mints a `gsk_*` key for each friend at `/admin/api-keys` on the gs instance. Ask them for one. The key is yours, do not share it. If you ever leak it, the owner can revoke and re-mint in a few seconds.
 
 ## Privacy
 
